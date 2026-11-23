@@ -107,5 +107,11 @@ againBtn.addEventListener('click',() => {
   guessInput.value = '';
   msg.textContent = '';
 });
+
+guessInput.addEventListener('input', () =>{
+  if (guessInput.value === 'mystery'){
+    location.href = 'mystery.html';
+  }
+});
 document.querySelector('#sound').addEventListener('click',beep);
 document.querySelector('#siren').addEventListener('click',siren);
