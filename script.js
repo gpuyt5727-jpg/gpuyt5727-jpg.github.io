@@ -109,7 +109,7 @@ againBtn.addEventListener('click',() => {
 });
 
 guessInput.addEventListener('input', () =>{
-  if (guessInput.value === 'mystery'){
+  if (guessInput.value === '01852807157252072962102678'){
     location.href = 'mystery.html';
   }
 });
