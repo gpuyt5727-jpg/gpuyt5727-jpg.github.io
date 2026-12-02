@@ -16,7 +16,7 @@
 
     // 2. iframe要素を作成
     const iframe = document.createElement('iframe');
-    iframe.src = `https://youtube.com{input}?controls=1&rel=0`;
+    iframe.src = `https://youtube.com/embed/${input}?controls=1&rel=0`;
     iframe.width = '560';
     iframe.height = '315';
     iframe.loading = 'lazy';
