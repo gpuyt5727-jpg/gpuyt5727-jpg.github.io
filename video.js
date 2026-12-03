@@ -6,17 +6,20 @@
     // リセット
     errorMsg.textContent = '';
     container.innerHTML = '';
-
-    // 1. セキュリティチェック：YouTubeの動画IDは「半角英数字と - _ の11文字」
-    const isValidId = /^[a-zA-Z0-9_-]{11}$/.test(input);
-    if (!isValidId) {
+    let embedURL = '';
+    if (/^[a-zA-Z0-9_-]{11}$/.test(input)){
+      embedURL = `https://www.youtube.com/embed/${input}?controls=1&rel=0`;
+    } else if (/^(sm|so|nm)\d+$/.test(input)){
+      embedURL = `https://embed.nicovideo.jp/watch/${input}`
+    } else
+    {
       errorMsg.textContent = '正しいYouTubeの動画ID（11文字）を入力してください。';
       return;
     }
 
-    // 2. iframe要素を作成
+    // iframe要素を作成
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube.com/embed/${input}?controls=1&rel=0`;
+    iframe.src = embedURL;
     iframe.width = '560';
     iframe.height = '315';
     iframe.loading = 'lazy';
